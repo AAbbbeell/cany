@@ -28,7 +28,7 @@ function Index() {
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <div className="flex items-center gap-2 font-display text-lg font-semibold">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">₦</span>
+          <img src="/cany-logo.png" alt="" aria-hidden="true" className="h-9 w-9 shrink-0 rounded-lg object-contain" />
           StoreKeeper
         </div>
         <Button asChild variant="outline"><Link to="/auth">Sign in</Link></Button>

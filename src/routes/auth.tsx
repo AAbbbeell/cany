@@ -54,7 +54,7 @@ function AuthPage() {
     <div className="grid min-h-screen place-items-center bg-surface px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border bg-card p-8 shadow-soft">
         <div className="mb-2 flex items-center gap-2 font-display text-lg font-semibold">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">₦</span>
+          <img src="/cany-logo.png" alt="" aria-hidden="true" className="h-9 w-9 shrink-0 rounded-lg object-contain" />
           StoreKeeper
         </div>
         <h1 className="text-2xl font-semibold">{isSetup ? "Set up your store" : "Welcome back"}</h1>
