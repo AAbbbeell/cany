@@ -87,8 +87,8 @@ function Pos() {
 
   async function checkout() {
     if (!cart.length) return;
-    if (disc > maxDisc) return toast.error(`Maximum discount is ${naira(maxDisc)}`);
-    if (paidNum < total) return toast.error("Amount paid is less than the total");
+    if (disc > maxDisc) { toast.error(`Maximum discount is ${naira(maxDisc)}`); return; }
+    if (paidNum < total) { toast.error("Amount paid is less than the total"); return; }
     setBusy(true);
     const { data, error } = await supabase.rpc("create_sale", {
       _items: cart.map((l) => ({ product_id: l.id, quantity: l.qty })),
@@ -98,7 +98,7 @@ function Pos() {
       _amount_paid: paidNum,
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Sale completed");
     setCart([]); setDiscount(""); setPaid(""); setCustomer("walkin");
     qc.invalidateQueries();
@@ -237,7 +237,7 @@ export function NewCustomerDialog({ open, onOpenChange, onCreated }: { open: boo
       .insert({ name: f.name.trim(), phone: f.phone.trim() || null, email: f.email.trim() || null, created_by: me!.id })
       .select("id")
       .single();
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Customer added");
     setF({ name: "", phone: "", email: "" });
     onOpenChange(false);

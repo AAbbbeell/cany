@@ -31,12 +31,12 @@ function Settings() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const pct = Number(f.max_discount_percent);
-    if (pct < 0 || pct > 100) return toast.error("Discount limit must be 0–100%");
+    if (pct < 0 || pct > 100) { toast.error("Discount limit must be 0–100%"); return; }
     const { error } = await supabase.from("store_settings").update({
       store_name: f.store_name.trim(), address: f.address.trim() || null, phone: f.phone.trim() || null,
       receipt_footer: f.receipt_footer.trim() || null, max_discount_percent: pct,
     }).eq("id", 1);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Settings saved");
     qc.invalidateQueries({ queryKey: ["settings"] });
   }

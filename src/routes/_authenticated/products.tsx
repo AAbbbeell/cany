@@ -54,13 +54,13 @@ function Products() {
       reorder_level: Number(form.reorder_level || 0),
       is_active: form.is_active,
     };
-    if (row.selling_price <= 0) return toast.error("Selling price must be above zero");
+    if (row.selling_price <= 0) { toast.error("Selling price must be above zero"); return; }
     if (form.id) {
       const { error } = await supabase.from("products").update({ ...row, updated_at: new Date().toISOString() }).eq("id", form.id);
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
     } else {
       const { data, error } = await supabase.from("products").insert({ ...row, stock_qty: 0 }).select("id").single();
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
       const qty = Number(form.stock_qty || 0);
       if (qty > 0) await supabase.rpc("adjust_stock", { _product_id: data.id, _change: qty, _reason: "opening", _note: "Opening stock" });
     }
@@ -72,7 +72,7 @@ function Products() {
   async function addCategory() {
     if (!newCat.trim()) return;
     const { error } = await supabase.from("categories").insert({ name: newCat.trim() });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setNewCat("");
     qc.invalidateQueries({ queryKey: ["categories"] });
   }

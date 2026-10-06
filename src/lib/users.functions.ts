@@ -102,7 +102,7 @@ export const updateStaff = createServerFn({ method: "POST" })
     const caller = await callerRoles(context.supabase, context.userId);
     if (!canManage(caller, await targetRole(data.user_id))) throw new Error("Not allowed");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const patch: Record<string, unknown> = {};
+    const patch: { full_name?: string; phone?: string | null; is_active?: boolean } = {};
     if (data.full_name !== undefined) patch.full_name = data.full_name;
     if (data.phone !== undefined) patch.phone = data.phone || null;
     if (data.is_active !== undefined) patch.is_active = data.is_active;
