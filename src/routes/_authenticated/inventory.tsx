@@ -51,11 +51,11 @@ function Inventory() {
     e.preventDefault();
     if (!adj) return;
     let n = Math.abs(Number(f.qty));
-    if (!n) return toast.error("Enter a quantity");
+    if (!n) { toast.error("Enter a quantity"); return; }
     if (f.reason === "damaged" || f.reason === "lost") n = -n;
     if (f.reason === "correction") n = Number(f.qty);
     const { error } = await supabase.rpc("adjust_stock", { _product_id: adj.id, _change: n, _reason: f.reason, _note: f.note.trim().slice(0, 300) });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Stock updated");
     setAdj(null);
     setF({ qty: "", reason: "restock", note: "" });

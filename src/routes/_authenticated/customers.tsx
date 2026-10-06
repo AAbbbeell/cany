@@ -30,7 +30,7 @@ function Customers() {
   async function remove(id: string) {
     if (!confirm("Delete this customer? Their past sales are kept.")) return;
     const { error } = await supabase.from("customers").delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     qc.invalidateQueries({ queryKey: ["customers"] });
   }
 
